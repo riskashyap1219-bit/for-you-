@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Moni ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#fff5f7;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden;text-align:center;position:relative;}
+.heart{position:absolute;color:#ff8fa3;font-size:20px;animation:fall 4s linear infinite;opacity:0;z-index:1;}
+@keyframes fall{0%{transform:translateY(-10vh);opacity:1;}100%{transform:translateY(110vh);opacity:0;}}
+.card{background:white;padding:30px;border-radius:30px;box-shadow:0 15px 35px rgba(255,77,109,0.2);width:90%;max-width:400px;z-index:10;position:relative;animation: fadeIn 0.5s ease;}
+@keyframes fadeIn{from{opacity:0; transform:scale(0.9);}to{opacity:1; transform:scale(1);}}
+h1{font-family:'Dancing Script',cursive;color:#ff4d6d;font-size:2.3rem;margin-bottom:15px;}
+p{color:#555;font-size:1rem;margin-bottom:20px;line-height:1.5;}
+.btn-group{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.btn{width:100%;padding:15px;border-radius:50px;border:none;font-size:1.1rem;font-weight:600;cursor:pointer;transition:0.3s;}
+.btn-yes{background:#ff4d6d;color:white;box-shadow:0 4px 15px rgba(255,77,109,0.3);}
+.btn-soch{background:#fff;color:#ff4d6d;border:2px solid #ff4d6d;}
+.btn-no{background:#eee;color:#888;width:60%;position:relative;transition:transform 0.2s ease;}
+.gif-img{width:220px;margin-bottom:15px;border-radius:25px;}
+</style>
+</head>
+<body>
+<div id="heart-container"></div>
+
+<div class="card" id="page1">
+    <img class="gif-img" src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif">
+    <h1>Suno Moni... ❤️</h1>
+    <p>Hamare 2 saal kitne pyaare rahe hain na? Ek baat puchni thi tumse... <br>Puchun? ✨</p>
+    <button class="btn btn-yes" onclick="showPage2()">Haan Pucho na! 😍</button>
+</div>
+
+<div class="card" id="page2" style="display:none;">
+    <img class="gif-img" src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif">
+    <h1>Will you be my Valentine, Moni? 💍</h1>
+    <div class="btn-group">
+        <button class="btn btn-yes" onclick="showPage3()">Haan! ❤️</button>
+        <button class="btn btn-soch" onclick="showPage4()">Soch lo... 🤔</button>
+        <button class="btn btn-no" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">Nahi 😢</button>
+    </div>
+</div>
+
+<div class="card" id="page3" style="display:none; text-align: center; padding: 40px 20px; background: #fff0f3; border-radius: 30px;">
+    <h1 style="color: #ff4d6d; font-size: 2.2rem; margin-bottom: 20px;">I Love You So Much! ❤️</h1>
+    <button class="btn btn-yes" onclick="showGiftPage()">🎁 Open My Gift</button>
+</div>
+
+<div class="card" id="page4" style="display:none;">
+    <img class="gif-img" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <h1>Oye Pagal 😭❤️</h1>
+    <p>Isme sochna kya h?<br>Itna acha ladka to hu 😌</p>
+    <button class="btn btn-soch" onclick="backToProposal()">Jaake Haan Bolo 😒</button>
+</div>
+
+<div class="card" id="page5" style="display:none;">
+    <h1>Surpriseeee 🎁💖</h1>
+    <div id="qrcode" style="margin:20px auto;"></div>
+    <button class="btn btn-soch" onclick="backToLove()">Back ❤️</button>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/mpeg">
+</audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+function createHeart(){const container=document.getElementById('heart-container');const heart=document.createElement('div');heart.innerHTML='❤️';heart.className='heart';heart.style.left=Math.random()*100+'vw';heart.style.animationDuration=(Math.random()*2+3)+'s';container.appendChild(heart);setTimeout(()=>heart.remove(),4000);}setInterval(createHeart,400);
+const page1=document.getElementById("page1"),page2=document.getElementById("page2"),page3=document.getElementById("page3"),page4=document.getElementById("page4"),page5=document.getElementById("page5");
+function showPage2(){page1.style.display='none';page2.style.display='block';}
+function showPage3(){page2.style.display='none';page3.style.display='block';}
+function showPage4(){page2.style.display='none';page4.style.display='block';}
+function backToProposal(){page4.style.display='none';page2.style.display='block';}
+function showGiftPage(){page3.style.display='none';page5.style.display='block';document.getElementById("qrcode").innerHTML="";var giftLink="https://www.youtube.com/watch?v=dQw4w9WgXcQ";new QRCode(document.getElementById("qrcode"),{text:giftLink,width:200,height:200});}
+function backToLove(){page5.style.display='none';page3.style.display='block';}
+let noTexts=["Bs dikha di dosti 🥲","Oye pagal ho ky 😭😭","Plz na 🫥🫥🫥"],noIndex=0;
+function moveNo(){const btn=document.getElementById('noBtn');btn.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*60-30}px)`;btn.innerText=noTexts[noIndex];noIndex=(noIndex+1)%noTexts.length;}
+</script>
+</body>
+</html>
